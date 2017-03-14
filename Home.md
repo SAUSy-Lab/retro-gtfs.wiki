@@ -13,3 +13,13 @@ Once a trip ends, it is sent off for processing. First the trip is cleaned and s
 We get schedule data from the NextBus API. From this we find the set of stops which are expected for the given route_id and headsign/direction. We now have a trip path with points in space and in time (from the location report time), and a set of stops. Any stop within 20 meters of the trip geometry is 'snapped' to the nearest point on the line and the time of that point is interpolated from the next and previous vehicle timestamps. 
 
 Stop times and trips are stored in the PostGIS DB, from whence they can be extracted in the form of regular GTFS data.
+
+# Options
+Three optional flags can modify the behaviour of the code:
+To run without options, 
+
+`python main.py`
+
+With options,
+
+`python main.py doMatching getRoutes truncateData`
