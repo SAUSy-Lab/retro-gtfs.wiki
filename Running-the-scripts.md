@@ -1,7 +1,16 @@
 There are two main ways of accessing the code. You can either scrape the data first and process it later, or you can scrape and process at the same time. Either way, there is a little setup to do first. 
 
+## Dependencies
+* python shapely module
+* PostGIS
+* a (preferably local) [OSRM-backend](https://github.com/Project-OSRM/osrm-backend) server
+
+
 ## Set up the database
-You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`create_nb_tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create_nb_tables.sql). You will likely need to change the projection - make sure it is based in meters and appropriate to your agency's locale. You may change the table names if you like. 
+You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`create_nb_tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create_nb_tables.sql). You will likely need to change the projection on each of the tables - make sure it is based in meters and appropriate to your agency's locale. You may change the table names if you like. 
+
+## Set up OSRM
+
 
 ## Create the configuration file
 [`sample_conf.py`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/sample_conf.py) is a configuration file template. rename it to `conf.py` and fill in the details of your setup. Be sure to use the same meter-based projection which you used in the PostGIS setup in the previous step. Fill in the names of the PostGIS tables if you changed them. 
@@ -17,3 +26,9 @@ Trips will be stored in the database as they end. Until then, they are held in m
 
 ## Running `process.py`
 `process.py` is for processing trips which are already stored in the database. 
+There are three modes to choose from:
+1. **single**: Do one trip at a time, identified by the trip_id. This is for debugging. 
+2. **range**: Process a whole range of trip_id's in sequence. Trip_id's are generated sequentially as trips are stored, so this is more or less temporally ordered. This will prompt for a range of trip_id's separated by a colon e.g. `12:679`.
+3. **route**: You may find that some quirk in the OSM data yields weird map-matching results for a whole route. Fix the data problem, restart OSRM, and rerun just the one route to see if better match results are produced. This will tell you how many trips the selected route has and ask for a range of them to process. To do them all, specify `0:n` where n is the number of trips. 
+
+The last two options can run in parallel and will ask you how many multiprocessing processes you would like to allocate. If OSRM is running locally, you can go up to the number of processors on your computer. If OSRM is running remotely, your bottleneck will either be local or on the remote server. Choose appropriately. 
