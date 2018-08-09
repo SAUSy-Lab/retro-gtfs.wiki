@@ -1,9 +1,10 @@
 There are two main ways of accessing the code. You can either scrape the data first and process it later, or you can scrape and process at the same time. Either way, there is a little setup to do first. 
 
 ## Dependencies
-* python shapely module
+* Python3
+* Python shapely module
 * PostGIS
-* a (preferably local) [OSRM-backend](https://github.com/Project-OSRM/osrm-backend) server
+* an [OSRM-backend](https://github.com/Project-OSRM/osrm-backend) server, local or otherwise
 
 
 ## Set up the database
@@ -18,7 +19,7 @@ Have an [OSRM](http://project-osrm.org/) server running somewhere with data load
 The `agency` field should contain the agency tag from the NextBus API. 
 
 ## Running `store.py`
-`store.py` is responsible for scraping the API and storing the data. If you would like to process trips into GTFS in real-time, add the `doMatching` parameter, i.e. `python path/to/store.py doMatching`. If this is your first time running the script (in a while) you should also add the `getRoutes` parameter, which will pull down all the schedule information at the beginning. If this last parameter isn't specified, then every ending trip has a 0.1 probability of initiating a new request for that route's schedule information. In this way, we keep abreast of any changes to the schedule without unduly burdening the API. 
+`store.py` is responsible for scraping the API and storing the data. If you would like to process trips into GTFS in real-time, add the `doMatching` parameter, i.e. `python3 path/to/store.py doMatching`. If this is your first time running the script (in a while) you should also add the `getRoutes` parameter, which will pull down all the schedule information at the beginning. If this last parameter isn't specified, then every ending trip has a 0.1 probability of initiating a new request for that route's schedule information. In this way, we keep abreast of any changes to the schedule without unduly burdening the API. 
 
 There is one further option: you can run store.py with the flag `truncateData`. This will eliminate any results of prior trip processing from the database, while retaining any recorded trips and schedule information. 
 
