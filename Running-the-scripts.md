@@ -27,9 +27,15 @@ Trips will be stored in the database as they end. Until then, they are held in m
 
 ## Running `process.py`
 `process.py` is for processing trips which are already stored in the database. 
-There are three modes to choose from:
+There are four modes to choose from:
 1. **single**: Do one trip at a time, identified by the trip_id. This is for debugging. 
-2. **range**: Process a whole range of trip_id's in sequence. Trip_id's are generated sequentially as trips are stored, so this is more or less temporally ordered. This will prompt for a range of trip_id's separated by a colon e.g. `12:679`.
-3. **route**: You may find that some quirk in the OSM data yields weird map-matching results for a whole route. Fix the data problem, restart OSRM, and rerun just the one route to see if better match results are produced. This will tell you how many trips the selected route has and ask for a range of them to process. To do them all, specify `0:n` where n is the number of trips. 
+2. **all**: Process all trips in the DB
+3. **route**: Process all trips belonging to a given route_id.
+4. **unfinished**: Process all trips that have not been processed yet.
 
-The last two options can run in parallel and will ask you how many multiprocessing processes you would like to allocate. If OSRM is running locally, you can go up to the number of processors on your computer. If OSRM is running remotely, your bottleneck will either be local or on the remote server. Choose appropriately. 
+The last three options can run in parallel and will ask you how many processes you would like to allocate. If OSRM is running locally, you can go up to the number of processors on your computer. If OSRM is running remotely, your bottleneck will either be local or on the remote server. Choose appropriately. 
+
+## Debugging the Results
+**More documentation will be here eventually**
+
+You may find that some quirk in the OSM data yields weird map-matching results for a whole route. Fix the data problem, restart OSRM, and rerun just the one route to see if better match results are produced. This will tell you how many trips the selected route has and ask for a range of them to process. 
