@@ -4,17 +4,17 @@ There are two main ways of accessing the code. You can either scrape the data fi
 * Python3
 * Python shapely module
 * PostGIS
-* an [OSRM-backend](https://github.com/Project-OSRM/osrm-backend) server, local or otherwise
+* a running [OSRM-backend](https://github.com/Project-OSRM/osrm-backend) server
 
 
 ## Set up the database
-You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`create_nb_tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create_nb_tables.sql). You will likely need to change the projection on each of the tables - make sure it is based in meters and appropriate to your agency's locale. You may change the table names if you like. 
+You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`create_nb_tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create_nb_tables.sql). You will likely need to change the projection on each of the tables - make sure it is based in meters and appropriate to your agency's locale. You may also set a prefix for table names to distinguish multiple agencies. 
 
 ## Set up OSRM
 Have an [OSRM](http://project-osrm.org/) server running somewhere with data loaded for your area of interest. OSRM is configured with Lua files, and several of these come as defaults with OSRM. We have [`transit.lua`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/transit.lua), a modified profile which works pretty well in cities with both streetcars and buses (tested on Toronto and San Francisco) or with buses only. You'll likely want to fiddle with this and get it optimized for your city.
 
 ## Create the configuration file
-[`sample_conf.py`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/sample_conf.py) is a configuration file template. rename it to `conf.py` and fill in the details of your setup. Be sure to use the same meter-based projection which you used in the PostGIS setup in the previous step. Fill in the names of the PostGIS tables if you changed them. 
+[`sample_conf.py`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/sample_conf.py) is a configuration file template. rename it to `conf.py` and fill in the details of your setup. Be sure to use the same meter-based projection which you used in the PostGIS setup in the previous step. Fill in the names of the (prefixed) PostGIS tables if you changed them.
 
 The `agency` field should contain the agency tag from the NextBus API. 
 
@@ -23,13 +23,13 @@ The `agency` field should contain the agency tag from the NextBus API.
 
 There is one further option: you can run store.py with the flag `truncateData`. This will eliminate any results of prior trip processing from the database, while retaining any recorded trips and schedule information. 
 
-Trips will be stored in the database as they end. Until then, they are held in memory. Interrupting the script will result in some lost data - this is designed to run for days or weeks at a time without interruption. It's probably best to put it somewhere where it's internet connection won't be disturbed in any way. 
+Trips will be stored in the database as they end. Until then, they are held in memory. Interrupting the script will result in some lost data - this is designed to run for days or weeks at a time without interruption. It's probably best to put it somewhere where its internet connection won't be disturbed in any way. 
 
 ## Running `process.py`
 `process.py` is for processing trips which are already stored in the database. 
 There are four modes to choose from:
-1. **single**: Do one trip at a time, identified by the trip_id. This is for debugging. 
-2. **all**: Process all trips in the DB
+1. **single**: Do one trip at a time, identified by the trip_id. This is useful for debugging. 
+2. **all**: Process all trips in the DB.
 3. **route**: Process all trips belonging to a given route_id.
 4. **unfinished**: Process all trips that have not been processed yet.
 
