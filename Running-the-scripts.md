@@ -8,7 +8,7 @@ There are two main ways of accessing the code. You can either scrape the data fi
 
 
 ## Set up the database
-You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`etc/create-agency-tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create-agency-tables.sql). You will likely need to change the projection on each of the tables - make sure it is based in meters and appropriate to your agency's locale. You may also set a prefix for table names to distinguish multiple agencies. 
+You need a PostGIS-enabled PostgreSQL database set up. To create the necessary tables run [`create-agency-tables.sql`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/create-agency-tables.sql). You will likely need to change the projection on each of the tables - make sure it is based in meters and appropriate to your agency's locale. You may also set a prefix for table names to distinguish multiple agencies. 
 
 ## Set up OSRM
 Have an [OSRM](http://project-osrm.org/) server running somewhere with data loaded for your area of interest. OSRM is configured with Lua files, and several of these come as defaults with OSRM. We have [`transit.lua`](https://github.com/SAUSy-Lab/retro-gtfs/blob/master/etc/transit.lua), a modified profile which works pretty well in cities with both streetcars and buses (tested on Toronto and San Francisco) or with buses only. You'll likely want to fiddle with this and get it optimized for your city.
